@@ -1,0 +1,181 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+\usepackage{graphicx}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{booktabs}
+% -----------------------------------------------------------------------------
+% Nerd Mode Dark Palette
+% -----------------------------------------------------------------------------
+\definecolor{nerdDark}{HTML}{0D1117}      % Background canvas
+\definecolor{nerdPanel}{HTML}{161B22}     % Card/Code block background
+\definecolor{nerdGreen}{HTML}{00FF66}     % Terminal Matrix Green
+\definecolor{nerdCyan}{HTML}{00F0FF}      % Electric Cyan
+\definecolor{nerdRed}{HTML}{FF0088}       % Electric Red (Dominic)
+\definecolor{nerdYellow}{HTML}{FFFF00}    % Plain Yellow
+\definecolor{nerdPurple}{HTML}{BD93F9}    % Neon Purple
+\definecolor{nerdText}{HTML}{C9D1D9}      % High-contrast Off-White Text
+\definecolor{nerdDim}{HTML}{484F58}       % Dimmed Gray
+
+\setbeamercolor{background canvas}{bg=nerdDark}
+\setbeamercolor{normal text}{fg=nerdText}
+\setbeamercolor{title}{fg=nerdCyan}
+\setbeamercolor{author}{fg=nerdText}
+\setbeamercolor{date}{fg=nerdDim}
+\setbeamertemplate{navigation symbols}{}
+
+% -----------------------------------------------------------------------------
+% Metadata
+% -----------------------------------------------------------------------------
+\title{\textbf{Fallstricke beim Aggregieren von Daten}}
+\author{Dominic van der Zypen}
+\date{} % no date...1
+
+\begin{document}
+
+% =============================================================================
+% SLIDE 1: Title Slide
+% =============================================================================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% =============================================================================
+% SLIDE 2A: Berkeley Universitaet real life Beispiel -- Grob-Setting
+% =============================================================================
+\begin{frame}[fragile]
+{\large \textcolor{nerdCyan}
+{\textbf{Diskriminierung nach Geschlecht an der UC Berkeley? (I)}}}
+
+\vspace*{5mm}
+
+
+  \begin{center}
+  \colorbox{nerdPanel}{%
+    \renewcommand{\arraystretch}{1.25}%
+
+\begin{tabular}{|| r @{\,} c @{\,} r @{\,} r || r @{\,} c @{\,} r @{\,} r|}
+  \hline
+  \multicolumn{4}{||c||}{\rule{0pt}{2.4ex}\textcolor{white}{\textbf{M\"anner}}} &
+  \multicolumn{4}{c|}{\textcolor{white}{\textbf{Frauen}}} \\
+  \hline
+  \rule{0pt}{2.4ex}%
+  \textcolor{white}{\textbf{220}} & \textcolor{white}{/} &
+  \textcolor{white}{\textbf{400}} & \textcolor{nerdGreen}{\textbf{(55\%)}} &
+  \textcolor{white}{\textbf{180}} & \textcolor{white}{/} &
+  \textcolor{white}{\textbf{400}} & \textcolor{nerdRed}{\textbf{(45\%)}} \\
+  \hline
+\end{tabular}%
+
+  }
+  \end{center}
+	\vspace*{5mm}
+	\begin{center}
+		(Bestandene Pr\"ufungen 1969; zu Illustrationszwecken leicht gerundet)
+	\end{center}
+\end{frame}
+% =============================================================================
+% SLIDE 2B: Berkeley Universitaet real life Beispiel -- Details
+% =============================================================================
+\begin{frame}[fragile]
+{\large \textcolor{nerdCyan}
+{\textbf{Diskriminierung nach Geschlecht an der UC Berkeley? (II)}}}
+
+\vspace*{5mm}
+
+  \begin{center}
+  \colorbox{nerdPanel}{%
+    \renewcommand{\arraystretch}{1.25}%
+    \ttfamily %\small
+    \begin{tabular}{|l || r @{\,} c @{\,} r @{\,} r || r @{\,} c @{\,} r @{\,} r|}
+      \hline
+      \rule{0pt}{2.4ex}%
+      \textcolor{white}{\textbf{Bereich}} &
+      \multicolumn{4}{c||}{\textcolor{white}{\textbf{M\"anner}}} &
+      \multicolumn{4}{c|}{\textcolor{white}{\textbf{Frauen}}} \\
+      \hline
+      \rule{0pt}{2.4ex}%
+      Humanwiss. &
+      \textcolor{white}{40} & \textcolor{white}{/} & \textcolor{white}{160} & 
+	    \textcolor{nerdRed}{(25\%)} &
+      \textcolor{white}{144} & \textcolor{white}{/} & \textcolor{white}{360} & 
+	    \textcolor{nerdGreen}{(40\%)} \\
+      Nat.-wiss. &
+      \textcolor{white}{180} & \textcolor{white}{/} & \textcolor{white}{240} & 
+	    \textcolor{nerdRed}{(75\%)} &
+      \textcolor{white}{36} & \textcolor{white}{/} & \textcolor{white}{40} & 
+	    \textcolor{nerdGreen}{(90\%)} \\
+      \hline\hline
+      \rule{0pt}{2.4ex}%
+      \textbf{TOTAL} &
+      \textbf{\textcolor{white}{220}} & \textcolor{white}{/} & \textbf{\textcolor{white}{400}} & \textbf{\textcolor{nerdGreen}{(55\%)}} &
+      \textbf{\textcolor{white}{180}} & \textcolor{white}{/} & \textbf{\textcolor{white}{400}} & \textbf{\textcolor{nerdRed}{(45\%)}} \\
+      \hline
+    \end{tabular}%
+  }
+  \end{center}
+
+\vspace*{5mm}
+
+\begin{center}
+	(Bestandene Pr\"ufungen aufgeschl\"usselt in Human- und Naturwissenschaften)
+\end{center}
+\end{frame}
+% =============================================================================
+% SLIDE 3: Gerrymandering: AUFGABE
+% =============================================================================
+\begin{frame}[fragile]
+  {\large \textcolor{nerdCyan}{\textbf{Gerrymandering: Aufgabe}}}
+
+  \vspace*{3mm}
+
+  \begin{center}
+  \colorbox{nerdPanel}{%
+    \parbox{0.92\textwidth}{%
+      \vspace*{1.5mm}
+      {\ttfamily %\small
+      \textcolor{nerdYellow}{Aufgabe:} Teile die 25 Quartiere in 5 zusammenh\"angende 
+	  Wahlkreise zu je 5 Feldern. Wer die Mehrheit in 1 Wahlkreis hat, gewinnt.
+	  Kann \textbf{\textcolor{nerdGreen}{GR\"UN}} die Mehrheit der Wahlkreise 
+	  gewinnen?
+      }
+      \vspace*{1.5mm}
+    }%
+  }
+  \end{center}
+
+  \vspace*{3mm}
+
+  \begin{center}
+    \includegraphics[width=0.82\textwidth,height=0.58\textheight,keepaspectratio]{aufgabe.jpg}
+  \end{center}
+\end{frame}
+
+% =============================================================================
+% SLIDE 4: Gerrymandering: LOESUNG
+% =============================================================================
+\begin{frame}[fragile]
+  {\large \textcolor{nerdCyan}{\textbf{Gerrymandering: L\"osung}}}
+
+  \vspace*{3mm}
+
+  \begin{center}
+  \colorbox{nerdPanel}{%
+    \parbox{0.92\textwidth}{%
+      \vspace*{1.5mm}
+      {\ttfamily %\small
+	  So gewinnt \textbf{\textcolor{nerdGreen}{GR\"UN}}: 
+      }
+      \vspace*{1.5mm}
+    }%
+  }
+  \end{center}
+
+  \vspace*{3mm}
+
+  \begin{center}
+    \includegraphics[width=0.82\textwidth,height=0.58\textheight,keepaspectratio]{loesung.png}
+  \end{center}
+\end{frame}
+\end{document}
